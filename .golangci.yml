@@ -1,0 +1,54 @@
+linters-settings:
+  goimports:
+    local-prefixes: github.com/budisantoso
+  govet:
+    enable-all: true
+  revive:
+    rules:
+      - name: exported
+      - name: unexported-return
+  gocyclo:
+    min-complexity: 15
+  dupl:
+    threshold: 100
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+  misspell:
+    locale: US
+  lll:
+    line-length: 120
+  gofmt:
+    simplify: true
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - goimports
+    - revive
+    - gocyclo
+    - misspell
+    - lll
+    - gofmt
+    - bodyclose
+    - contextcheck
+    - noctx
+    - gocritic
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck
+        - dupl
+  max-same-issues: 3
+
+run:
+  timeout: 5m
+  go: "1.22"
